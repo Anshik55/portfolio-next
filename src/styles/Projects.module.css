@@ -1,0 +1,8 @@
+.detailLink {
+  display: inline-block;
+  text-transform: uppercase;
+}
+
+.detailLink:hover {
+  transform: translateX(4px);
+}
