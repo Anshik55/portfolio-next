@@ -14,7 +14,7 @@ import Footer from "./Footer";
 import ThemeSwitcher from "./ThemeSwitcher";
 
 export default function AppContent() {
-  const { theme, mounted } = useTheme();
+  const { theme } = useTheme();
   const [activeSection, setActiveSection] = useState("Home");
 
   const scrollTo = useCallback((section) => {
@@ -22,28 +22,6 @@ export default function AppContent() {
     const el = document.getElementById(section.toLowerCase());
     if (el) el.scrollIntoView({ behavior: "smooth" });
   }, []);
-
-  // Prevent flash of unstyled content before theme is mounted
-  if (!mounted) {
-    return (
-      <div style={{
-        minHeight: "100vh",
-        background: "#06060f",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-      }}>
-        <div style={{
-          fontFamily: "monospace",
-          fontSize: "14px",
-          color: "#00f5ff88",
-          letterSpacing: "4px",
-        }}>
-          LOADING...
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div style={{

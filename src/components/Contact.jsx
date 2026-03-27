@@ -4,6 +4,7 @@ import { useActionState, useRef, useEffect } from "react";
 import { CyberButton, SectionTitle, ScrollReveal, MagneticWrap } from "./UI";
 import { useTheme } from "@/context/ThemeContext";
 import { submitContact } from "@/actions/contact";
+import { PROFILE } from "@/data";
 
 export default function Contact() {
   const { theme } = useTheme();
@@ -32,8 +33,7 @@ export default function Contact() {
           maxWidth: "500px", margin: "0 auto 48px",
           fontFamily: theme.fontBody,
         }}>
-          Have an exciting project or opportunity? I&apos;m always open to new challenges
-          and collaborations. Send me a message directly!
+          Working on AI systems, secure cloud products, or a complex full-stack build? Send me a message and let&apos;s talk.
         </p>
       </ScrollReveal>
 
@@ -213,10 +213,10 @@ export default function Contact() {
           display: "flex", justifyContent: "center",
           gap: "16px", marginBottom: "60px", flexWrap: "wrap",
         }}>
-          <CyberButton onClick={() => window.open("mailto:thakuranshik5555@gmail.com")}>
-            thakuranshik5555@gmail.com
+          <CyberButton onClick={() => window.open(`mailto:${PROFILE.email}`)}>
+            {PROFILE.email}
           </CyberButton>
-          <CyberButton onClick={() => window.open("https://www.linkedin.com/in/anshikthakur55/", "_blank")}>
+          <CyberButton onClick={() => window.open(PROFILE.linkedinUrl, "_blank")}>
             LinkedIn
           </CyberButton>
         </div>
@@ -246,7 +246,7 @@ export default function Contact() {
             e.currentTarget.style.boxShadow = "none";
           }}
           >
-            +91-7973990693
+            {PROFILE.phone}
           </div>
         </MagneticWrap>
       </ScrollReveal>

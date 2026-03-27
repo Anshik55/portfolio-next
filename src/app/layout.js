@@ -1,5 +1,6 @@
 import { Inter, Outfit, Fira_Code, Playfair_Display, Merriweather } from "next/font/google";
 import { ThemeProvider } from "@/context/ThemeContext";
+import { PROFILE } from "@/data";
 import "./globals.css";
 
 // ─── next/font: Self-hosted Google Fonts with zero layout shift ─────────────
@@ -37,16 +38,21 @@ const merriweather = Merriweather({
 // ─── Next.js Metadata API: SEO metadata rendered at build time ──────────────
 export const metadata = {
   title: {
-    default: "Anshik Thakur — Full Stack Developer",
+    default: `${PROFILE.name} — ${PROFILE.title}`,
     template: "%s | Anshik Thakur",
   },
   description:
-    "Portfolio of Anshik Thakur — React.js & Django specialist, Solution Analyst at Argusoft. Building scalable applications with clean, maintainable code.",
+    `Portfolio of ${PROFILE.name} — ${PROFILE.title} focused on AI systems, RAG architecture, secure multi-tenant infrastructure, and scalable product engineering.`,
   keywords: [
-    "Anshik Thakur",
-    "Full Stack Developer",
+    PROFILE.name,
+    PROFILE.title,
     "React.js",
-    "Django",
+    "Node.js",
+    "RAG Architecture",
+    "Azure",
+    "PostgreSQL",
+    "OAuth 2.0",
+    "Row-Level Security",
     "Portfolio",
     "Solution Analyst",
     "Argusoft",
@@ -55,17 +61,17 @@ export const metadata = {
   authors: [{ name: "Anshik Thakur" }],
   creator: "Anshik Thakur",
   openGraph: {
-    title: "Anshik Thakur — Full Stack Developer",
+    title: `${PROFILE.name} — ${PROFILE.title}`,
     description:
-      "React.js & Django specialist. Building scalable applications with clean, maintainable code.",
+      "AI systems, secure cloud infrastructure, and full-stack engineering across React.js, Node.js, Azure, and PostgreSQL.",
     type: "website",
     locale: "en_US",
     siteName: "Anshik Thakur Portfolio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Anshik Thakur — Full Stack Developer",
-    description: "React.js & Django specialist. Portfolio showcasing key projects and skills.",
+    title: `${PROFILE.name} — ${PROFILE.title}`,
+    description: "Portfolio showcasing AI systems, secure cloud architecture, and full-stack product engineering.",
   },
   robots: {
     index: true,

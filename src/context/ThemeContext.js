@@ -6,27 +6,29 @@ import { THEMES, THEME_ORDER } from "@/data/themes";
 const ThemeContext = createContext();
 
 export function ThemeProvider({ children }) {
-  const [themeId, setThemeId] = useState("cyber");
-  const [mode, setMode] = useState("dark");
-  const [mounted, setMounted] = useState(false);
-
-  // Read from localStorage after mount (avoid SSR mismatch)
-  useEffect(() => {
+  const [themeId, setThemeId] = useState(() => {
+    if (typeof window === "undefined") return "cyber";
     try {
       const savedTheme = localStorage.getItem("portfolio-theme");
+      return savedTheme && THEMES[savedTheme] ? savedTheme : "cyber";
+    } catch {
+      return "cyber";
+    }
+  });
+  const [mode, setMode] = useState(() => {
+    if (typeof window === "undefined") return "dark";
+    try {
       const savedMode = localStorage.getItem("portfolio-mode");
-      if (savedTheme && THEMES[savedTheme]) setThemeId(savedTheme);
-      if (savedMode && (savedMode === "dark" || savedMode === "light")) setMode(savedMode);
-    } catch {}
-    setMounted(true);
-  }, []);
-
+      return savedMode === "dark" || savedMode === "light" ? savedMode : "dark";
+    } catch {
+      return "dark";
+    }
+  });
   // Safe fallback if themeId or mode is invalid
   const activeThemeGroup = THEMES[themeId] || THEMES.cyber;
   const theme = activeThemeGroup[mode] || activeThemeGroup.dark;
 
   useEffect(() => {
-    if (!mounted) return;
     try {
       localStorage.setItem("portfolio-theme", themeId);
       localStorage.setItem("portfolio-mode", mode);
@@ -37,7 +39,7 @@ export function ThemeProvider({ children }) {
     root.style.setProperty("--bg", theme.bg);
     root.style.setProperty("--primary", theme.primary);
     root.style.setProperty("--scrollbar-thumb", theme.scrollbarThumb);
-  }, [themeId, mode, theme, mounted]);
+  }, [themeId, mode, theme]);
 
   const cycleTheme = useCallback(() => {
     setThemeId((prev) => {
@@ -55,7 +57,7 @@ export function ThemeProvider({ children }) {
   }, []);
 
   return (
-    <ThemeContext.Provider value={{ theme, themeId, mode, cycleTheme, toggleMode, setThemeDirect, mounted }}>
+    <ThemeContext.Provider value={{ theme, themeId, mode, cycleTheme, toggleMode, setThemeDirect }}>
       {children}
     </ThemeContext.Provider>
   );

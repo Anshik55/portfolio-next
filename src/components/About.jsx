@@ -2,7 +2,7 @@
 
 import { SectionTitle, ScrollReveal } from "./UI";
 import { useTheme } from "@/context/ThemeContext";
-import { EXPERIENCE } from "@/data";
+import { EXPERIENCE, PROFILE } from "@/data";
 import { useState } from "react";
 
 export default function About() {
@@ -20,10 +20,10 @@ export default function About() {
             <SectionTitle label="// 001 — ABOUT" title="WHO AM I" />
 
             <p style={{ color: theme.textMuted, fontSize: "15px", lineHeight: 1.9, marginBottom: "24px", fontFamily: theme.fontBody }}>
-              I&apos;m a Full Stack Developer at Argusoft, working at the intersection of complex UI engineering and robust backend design. My day-to-day involves leading React.js features, mentoring teammates, and pushing frontend architecture further.
+              {PROFILE.aboutIntro}
             </p>
             <p style={{ color: theme.textDim, fontSize: "15px", lineHeight: 1.9, marginBottom: "32px", fontFamily: theme.fontBody }}>
-              I love hard problems — I built an entire drag-and-drop engine from scratch with zero external libraries. Clean, maintainable code and real-world scalability are what I&apos;m all about.
+              {PROFILE.aboutBody}
             </p>
 
             <div style={{
@@ -48,13 +48,13 @@ export default function About() {
                 fontFamily: theme.fontMono,
                 fontSize: "12px", color: theme.primary, letterSpacing: "3px", marginBottom: "10px",
               }}>
-                STATUS: OPEN TO OPPORTUNITIES
+                STATUS: {PROFILE.availability}
               </div>
               <div style={{ color: theme.textDim, fontSize: "13px", marginBottom: "6px" }}>
-                📍 India · Remote-friendly
+                📍 {PROFILE.locationLabel}
               </div>
               <div style={{ color: theme.textDim, fontSize: "13px" }}>
-                🎓 B.Tech CSE · GNDEC Ludhiana · CGPA 8.3
+                🎓 {PROFILE.education}
               </div>
             </div>
           </div>
@@ -67,7 +67,7 @@ export default function About() {
               fontSize: "12px", letterSpacing: "4px",
               color: theme.primary, marginBottom: "32px", textTransform: "uppercase",
             }}>
-              // Experience
+              {"// Experience"}
             </div>
 
             <div style={{ position: "relative" }}>

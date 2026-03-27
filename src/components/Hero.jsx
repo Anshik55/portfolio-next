@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useTheme } from "@/context/ThemeContext";
+import { PROFILE } from "@/data";
 import { CyberButton, ParticleField, MagneticWrap, AnimatedCounter, ScrollReveal, GlitchText } from "./UI";
 import dynamic from "next/dynamic";
 
@@ -14,19 +15,6 @@ const OceanBackground = dynamic(() => import("./backgrounds/OceanBackground"), {
   ssr: false,
   loading: () => null,
 });
-
-const ROLES = [
-  "Full-Stack Developer",
-  "React.js Specialist",
-  "Solution Analyst @ Argusoft",
-];
-
-const BADGES = [
-  { label: "React.js",   x: "8%",  y: "12%", colorKey: "primary" },
-  { label: "Django",     x: "68%", y: "8%",  colorKey: "secondary" },
-  { label: "Node.js",    x: "78%", y: "72%", colorKey: "accent" },
-  { label: "PostgreSQL", x: "0%",  y: "76%", colorKey: "accent2" },
-];
 
 function ThemeBackground() {
   const { themeId } = useTheme();
@@ -43,7 +31,7 @@ export default function Hero({ onNav }) {
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
-    const current = ROLES[roleIndex];
+    const current = PROFILE.heroRoles[roleIndex];
     const speed = isDeleting ? 40 : 80;
     const timeout = setTimeout(() => {
       if (!isDeleting && charIndex < current.length) {
@@ -56,7 +44,7 @@ export default function Hero({ onNav }) {
         setCharIndex(c => c - 1);
       } else {
         setIsDeleting(false);
-        setRoleIndex(r => (r + 1) % ROLES.length);
+        setRoleIndex(r => (r + 1) % PROFILE.heroRoles.length);
       }
     }, speed);
     return () => clearTimeout(timeout);
@@ -132,13 +120,13 @@ export default function Hero({ onNav }) {
               fontFamily: theme.fontHeading,
               lineHeight: 1, letterSpacing: "-1px", marginBottom: "16px",
             }}>
-              <span style={{ color: theme.textMain }}>ANSHIK</span>
+              <span style={{ color: theme.textMain }}>{PROFILE.firstName.toUpperCase()}</span>
               <br />
               <span style={{
                 color: "transparent",
                 WebkitTextStroke: `1px ${theme.primary}`,
                 textShadow: `0 0 40px ${theme.primary}44`,
-              }}>THAKUR</span>
+              }}>{PROFILE.lastName.toUpperCase()}</span>
             </h1>
 
             <div style={{
@@ -147,7 +135,7 @@ export default function Hero({ onNav }) {
               fontFamily: theme.fontMono, letterSpacing: "2px",
               display: "flex", alignItems: "center", gap: "12px",
             }}>
-              <span style={{ color: `${theme.primary}88` }}>//</span>
+              <span style={{ color: `${theme.primary}88` }}>{"//"}</span>
               {themeId === "cyber" ? (
                  <GlitchText text={typedText} />
               ) : (
@@ -160,8 +148,7 @@ export default function Hero({ onNav }) {
               color: theme.textMuted, fontSize: "15px", lineHeight: 1.8,
               marginBottom: "44px", maxWidth: "480px", fontFamily: theme.fontBody,
             }}>
-              Full Stack Developer specializing in React.js and Django. I build scalable
-              applications, architect custom UI systems, and write clean code that lasts.
+              {PROFILE.heroDescription}
             </p>
 
             <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
@@ -170,7 +157,7 @@ export default function Hero({ onNav }) {
             </div>
 
             <div style={{ marginTop: "60px", display: "flex", gap: "40px" }}>
-              {[["2+", "Years Exp."], ["2", "Key Projects"], ["30%", "API Speedup"]].map(([num, label]) => (
+              {PROFILE.heroStats.map(([num, label]) => (
                 <MagneticWrap key={label} strength={0.15}>
                   <div style={{ cursor: "default" }}>
                     <div style={{
@@ -211,7 +198,7 @@ export default function Hero({ onNav }) {
                 </div>
               </div>
 
-              {BADGES.map((badge, i) => {
+              {PROFILE.heroBadges.map((badge, i) => {
                 const badgeColor = theme[badge.colorKey];
                 return (
                   <div key={badge.label} style={{
