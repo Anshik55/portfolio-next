@@ -4,10 +4,7 @@ import { useActionState, useRef, useEffect } from "react";
 import { CyberButton, SectionTitle, ScrollReveal, MagneticWrap } from "./UI";
 import { useTheme } from "@/context/ThemeContext";
 import { submitContact } from "@/actions/contact";
-<<<<<<< HEAD
 import { PROFILE } from "@/data";
-=======
->>>>>>> 0cb7dd17e0ef63505aa1532cca36543769defe20
 
 export default function Contact() {
   const { theme } = useTheme();
@@ -36,12 +33,7 @@ export default function Contact() {
           maxWidth: "500px", margin: "0 auto 48px",
           fontFamily: theme.fontBody,
         }}>
-<<<<<<< HEAD
           Working on AI systems, secure cloud products, or a complex full-stack build? Send me a message and let&apos;s talk.
-=======
-          Have an exciting project or opportunity? I&apos;m always open to new challenges
-          and collaborations. Send me a message directly!
->>>>>>> 0cb7dd17e0ef63505aa1532cca36543769defe20
         </p>
       </ScrollReveal>
 
@@ -221,17 +213,10 @@ export default function Contact() {
           display: "flex", justifyContent: "center",
           gap: "16px", marginBottom: "60px", flexWrap: "wrap",
         }}>
-<<<<<<< HEAD
           <CyberButton onClick={() => window.open(`mailto:${PROFILE.email}`)}>
             {PROFILE.email}
           </CyberButton>
           <CyberButton onClick={() => window.open(PROFILE.linkedinUrl, "_blank")}>
-=======
-          <CyberButton onClick={() => window.open("mailto:thakuranshik5555@gmail.com")}>
-            thakuranshik5555@gmail.com
-          </CyberButton>
-          <CyberButton onClick={() => window.open("https://www.linkedin.com/in/anshikthakur55/", "_blank")}>
->>>>>>> 0cb7dd17e0ef63505aa1532cca36543769defe20
             LinkedIn
           </CyberButton>
         </div>
@@ -261,11 +246,7 @@ export default function Contact() {
             e.currentTarget.style.boxShadow = "none";
           }}
           >
-<<<<<<< HEAD
             {PROFILE.phone}
-=======
-            +91-7973990693
->>>>>>> 0cb7dd17e0ef63505aa1532cca36543769defe20
           </div>
         </MagneticWrap>
       </ScrollReveal>
